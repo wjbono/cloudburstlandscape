@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light">
+  <title>User Administration | Cloud Burst Landscape LLC</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=20260831-users2">
+  <link rel="stylesheet" href="../assets/css/admin-users.css?v=20260831-users2">
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg">
+  
+</head>
+<body>
+<div class="site">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><img class="logo" src="../images/logo.jpg" alt="Cloud Burst Landscape LLC"></a>
+      <div class="admin-header-title">Website Administration</div>
+      <div class="admin-account" data-users-account hidden>
+        <div class="admin-account-copy"><strong data-users-current-name></strong><span>Administrator</span></div>
+        <a class="btn btn-outline" href="index.html?view=media">Photo Management</a>
+        <button class="btn btn-outline admin-signout" type="button" data-users-sign-out>Sign out</button>
+      </div>
+      <a class="btn btn-outline admin-gallery-link" href="../portfolio.html">Public Portfolio</a>
+    </div>
+  </header>
+
+  <main id="main" class="admin-shell" data-users-root>
+    <div class="wrap">
+      <section class="admin-auth" data-users-access-panel>
+        <div class="admin-auth-card">
+          <p class="eyebrow">Private administration</p>
+          <h1>User Administration</h1>
+          <p data-users-access-message>Checking your account…</p>
+          <a class="btn" href="index.html?view=media">Go to Photo Management</a>
+        </div>
+      </section>
+
+      <section data-users-workspace hidden>
+        <div class="admin-page-head">
+          <div>
+            <p class="eyebrow">Administrator only</p>
+            <h1>Users</h1>
+            <p class="section-intro">Manage who can access the website administration area.</p>
+          </div>
+          <button class="primary admin-add-user-button" type="button" data-open-create-user>Add user</button>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-head">
+            <div><h2>User accounts</h2><p>The final active Administrator is always protected.</p></div>
+            <div class="admin-user-counts" data-user-counts aria-label="User account totals"></div>
+          </div>
+          <div class="admin-user-filters" aria-label="Filter user accounts">
+            <label class="admin-user-search">Search users<input type="search" data-users-search placeholder="Name or username"></label>
+            <label>Role<select data-users-role-filter><option value="all">All roles</option><option value="admin">Administrators</option><option value="editor">Editors</option></select></label>
+            <label>Status<select data-users-status-filter><option value="all">All statuses</option><option value="active">Active</option><option value="disabled">Disabled</option></select></label>
+            <button class="secondary admin-refresh-button" type="button" data-users-refresh aria-label="Refresh user accounts">Refresh</button>
+          </div>
+          <div class="status-box" data-users-status role="status" aria-live="polite">Loading users…</div>
+          <div class="admin-users-list" data-users-list></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="admin-user-modal" data-create-user-modal hidden>
+    <section class="admin-user-dialog" role="dialog" aria-modal="true" aria-labelledby="create-user-title">
+      <div class="admin-user-dialog-head">
+        <div><p class="eyebrow">New account</p><h2 id="create-user-title">Add user</h2><p>They’ll use a temporary password and change it at first sign-in.</p></div>
+        <button class="admin-user-dialog-close" type="button" data-close-user-modal aria-label="Close">×</button>
+      </div>
+      <form class="admin-user-modal-form" data-user-create-form>
+        <div class="admin-user-form-grid">
+          <label>Display name<input type="text" data-create-name required maxlength="100" autocomplete="name"></label>
+          <label>Username<input type="text" data-create-username required pattern="[A-Za-z0-9._-]{3,64}" autocomplete="username"><span class="field-note">3–64 letters, numbers, periods, dashes, or underscores.</span></label>
+          <label>Role<select data-create-role><option value="editor">Editor — manages media</option><option value="admin">Administrator — manages media and users</option></select></label>
+          <label class="admin-password-field">Temporary password
+            <span class="admin-password-control"><input type="password" data-create-password required minlength="12" autocomplete="new-password"><button type="button" data-password-toggle>Show</button></span>
+            <span class="field-note">At least 12 characters.</span>
+          </label>
+        </div>
+        <button class="admin-password-generate" type="button" data-generate-password="create">Generate secure password</button>
+        <div class="status-box" data-create-status role="status" aria-live="polite">Editors can manage media. Administrators can also manage users.</div>
+        <div class="admin-user-dialog-footer"><button class="secondary" type="button" data-close-user-modal>Cancel</button><button class="primary" type="submit" data-create-user>Create user</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="admin-user-modal" data-manage-user-modal hidden>
+    <section class="admin-user-dialog" role="dialog" aria-modal="true" aria-labelledby="manage-user-title">
+      <div class="admin-user-dialog-head">
+        <div><p class="eyebrow">User account</p><h2 id="manage-user-title" data-manage-title>Manage user</h2><p data-manage-subtitle></p></div>
+        <button class="admin-user-dialog-close" type="button" data-close-user-modal aria-label="Close">×</button>
+      </div>
+      <form class="admin-user-modal-form" data-user-manage-form>
+        <div class="admin-user-form-grid">
+          <label>Display name<input type="text" data-manage-name required maxlength="100"></label>
+          <label>Username<input type="text" data-manage-username required pattern="[A-Za-z0-9._-]{3,64}"></label>
+          <label>Role<select data-manage-role><option value="editor">Editor — manages media</option><option value="admin">Administrator — manages media and users</option></select><span class="field-note" data-self-role-note hidden>Your own administrator role is protected.</span></label>
+        </div>
+        <div class="admin-user-meta admin-manage-meta" data-manage-meta></div>
+        <div class="status-box" data-manage-status role="status" aria-live="polite"></div>
+        <div class="admin-user-dialog-footer"><button class="secondary" type="button" data-close-user-modal>Cancel</button><button class="primary" type="submit" data-save-user disabled>Save changes</button></div>
+      </form>
+      <section class="admin-account-actions" data-account-actions>
+        <div><h3>Account actions</h3><p>Password and access changes sign the user out on all devices.</p></div>
+        <div class="admin-reset-row">
+          <label>New temporary password<span class="admin-password-control"><input type="password" data-manage-password minlength="12" autocomplete="new-password" placeholder="At least 12 characters"><button type="button" data-password-toggle>Show</button></span></label>
+          <button class="secondary" type="button" data-generate-password="manage">Generate</button>
+          <button class="secondary" type="button" data-manage-action="reset_password">Reset password</button>
+        </div>
+        <div class="admin-access-actions" data-nonself-actions>
+          <button class="secondary" type="button" data-manage-action="toggle_active"></button>
+          <button class="danger" type="button" data-manage-action="delete">Delete account</button>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <div class="admin-user-modal admin-confirm-modal" data-confirm-modal hidden>
+    <section class="admin-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title" data-confirm-title>Confirm action</h2>
+      <p id="confirm-message" data-confirm-message></p>
+      <div class="admin-user-dialog-footer"><button class="secondary" type="button" data-confirm-cancel>Cancel</button><button class="danger" type="button" data-confirm-accept>Confirm</button></div>
+    </section>
+  </div>
+
+  <div class="admin-toast" data-users-toast role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <img class="footer-logo" src="../images/logo.jpg" alt="Cloud Burst Landscape LLC">
+        <div class="footer-info"><strong>Cloud Burst Landscape LLC</strong></div>
+        <div class="footer-links"><a href="../services.html">Services</a><a href="../portfolio.html">Portfolio</a><a href="../contact.html">Contact</a></div>
+      </div>
+      <div class="fine">© 2026 Cloud Burst Landscape LLC. Private website administration.</div>
+    </div>
+  </footer>
+</div>
+
+
+<script src="../assets/js/config.js?v=20260824-2026"></script>
+<script src="../assets/js/admin-auth.js?v=20260827-multiuser1"></script>
+<script src="../assets/js/admin-users.js?v=20260831-users2"></script>
+</body>
+</html>
