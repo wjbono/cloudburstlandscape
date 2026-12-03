@@ -1,0 +1,18 @@
+name = "cloudburst-landscape"
+main = "worker/src/main.js"
+compatibility_date = "2026-08-24"
+workers_dev = true
+preview_urls = false
+[vars]
+ALLOWED_ORIGINS = "https://cloudburst-landscape.com,https://www.cloudburst-landscape.com"
+[images]
+binding = "IMAGES"
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "cloudburst-media"
+[[d1_databases]]
+binding = "DB"
+database_name = "cloudburst-media"
+database_id = "REPLACE_WITH_CLOUDBURST_D1_ID"
+[triggers]
+crons = ["*/10 * * * *"]
