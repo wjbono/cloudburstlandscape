@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <meta name="color-scheme" content="light">
+  <title>Media Manager | Cloud Burst Landscape LLC</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=dev">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=dev">
+  <link rel="stylesheet" href="../assets/css/admin-destination.css?v=dev">
+  <link rel="stylesheet" href="../assets/css/mass-editor.css?v=dev">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" type="image/jpeg" href="../images/logo.jpg"></head>
+<body>
+<div class="site">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><img class="logo" src="../images/logo.jpg" alt="Cloud Burst Landscape LLC" decoding="async"></a>
+      <div class="admin-header-title">Website Administration</div>
+      <div class="admin-account" data-admin-account hidden>
+        <div class="admin-account-copy"><strong data-admin-user></strong><span data-admin-role></span></div>
+        <a class="btn btn-outline" href="users.html" data-users-link hidden>User Administration</a>
+        <button class="btn btn-outline admin-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <a class="btn btn-outline admin-gallery-link" href="../portfolio.html">Public Portfolio</a>
+    </div>
+  </header>
+
+  <main id="main" class="admin-shell" data-admin-root>
+    <div class="wrap">
+      <section class="admin-auth" data-login-panel hidden>
+        <div class="admin-auth-card">
+          <p class="eyebrow">Private administration</p>
+          <h1>Sign in</h1>
+          <p>Use your Cloud Burst Landscape LLC website account.</p>
+          <form class="admin-login-form" data-login-form>
+            <label>Username<input type="text" name="username" data-login-username autocomplete="username" required></label>
+            <label>Password<input type="password" name="password" data-login-password autocomplete="current-password" required></label>
+            <button class="primary" type="submit" data-login-submit>Sign in</button>
+          </form>
+          <div class="status-box" data-login-status role="status" aria-live="polite">Enter your username and password.</div>
+        </div>
+      </section>
+
+      <section class="admin-auth" data-bootstrap-panel hidden>
+        <div class="admin-auth-card">
+          <p class="eyebrow">One-time setup</p>
+          <h1>Create the first Administrator</h1>
+          <p>This is required only once. The setup key is the existing Cloudflare <code>ADMIN_TOKEN</code>. After the first account is created, normal users never use that key.</p>
+          <form class="admin-login-form" data-bootstrap-form>
+            <label>Your name<input type="text" data-bootstrap-name autocomplete="name" required></label>
+            <label>Username<input type="text" data-bootstrap-username autocomplete="username" pattern="[A-Za-z0-9._-]{3,64}" required></label>
+            <label>Password<input type="password" data-bootstrap-password autocomplete="new-password" minlength="12" required></label>
+            <label>Confirm password<input type="password" data-bootstrap-confirm autocomplete="new-password" minlength="12" required></label>
+            <label>Setup key<input type="password" data-bootstrap-key autocomplete="off" required></label>
+            <button class="primary" type="submit" data-bootstrap-submit>Create Administrator</button>
+          </form>
+          <div class="status-box" data-bootstrap-status role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="admin-auth" data-password-panel hidden>
+        <div class="admin-auth-card">
+          <p class="eyebrow">Account security</p>
+          <h1>Change your password</h1>
+          <p>An administrator reset this account, so a new password is required before website administration can continue.</p>
+          <form class="admin-login-form" data-password-form>
+            <label>Current or temporary password<input type="password" data-current-password autocomplete="current-password" required></label>
+            <label>New password<input type="password" data-new-password autocomplete="new-password" minlength="12" required></label>
+            <label>Confirm new password<input type="password" data-confirm-password autocomplete="new-password" minlength="12" required></label>
+            <button class="primary" type="submit" data-password-submit>Change password</button>
+          </form>
+          <div class="status-box" data-password-status role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="admin-auth" data-destination-panel hidden>
+        <div class="admin-auth-card admin-destination-card">
+          <p class="eyebrow">Website administration</p>
+          <h1>Where would you like to go?</h1>
+          <p>You have Administrator access to both website management areas.</p>
+          <div class="admin-destination-options">
+            <button class="admin-destination-option" type="button" data-open-media-manager>
+              <span class="admin-destination-icon" aria-hidden="true">▧</span>
+              <span><strong>Photo Management</strong><small>Upload, review, approve, publish, and archive website photos.</small></span>
+            </button>
+            <a class="admin-destination-option" href="users.html">
+              <span class="admin-destination-icon" aria-hidden="true">◎</span>
+              <span><strong>User Administration</strong><small>Add users, manage roles, reset passwords, and control access.</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section data-admin-workspace hidden>
+        <div class="admin-page-head">
+          <div>
+            <p class="eyebrow">Website administration</p>
+            <h1>Media Manager</h1>
+            <p class="section-intro">Upload photos, choose where they belong, add captions and descriptions, then publish them to the website.</p>
+          </div>
+        </div>
+
+        <section class="admin-panel admin-upload-panel" data-upload-panel>
+          <div class="admin-panel-head"><div><h2>Upload photos</h2><p>Add up to 10 JPEG, PNG, or WebP images at a time.</p></div></div>
+          <div class="admin-toolbar admin-upload-toolbar">
+            <input type="file" multiple accept="image/jpeg,image/png,image/webp" data-direct-upload-files aria-label="Choose photos">
+            <select data-direct-upload-category aria-label="Website section">
+              <option value="landscape-design">Landscape Design</option>
+              <option value="hardscaping">Hardscaping</option>
+              <option value="xeriscaping">Xeriscaping</option>
+              <option value="irrigation">Irrigation</option>
+              <option value="turf">Sod &amp; Artificial Turf</option>
+              <option value="landscape-maintenance">Landscape Maintenance</option>
+              <option value="unsorted">Unsorted</option>
+            </select>
+            <button type="button" class="primary" data-direct-upload>Upload selected</button>
+          </div>
+          <div class="status-box" data-direct-upload-status role="status" aria-live="polite">Choose photos and the section where they belong.</div>
+        </section>
+
+        <section class="admin-panel">
+          <div class="admin-panel-head"><div><h2>Review &amp; publish</h2><p>Filter the queue, edit details, and move photos through the publishing process.</p></div></div>
+          <div class="admin-controls">
+            <div class="admin-toolbar">
+              <label class="admin-filter-label">Status
+                <select data-status-filter aria-label="Status filter">
+                  <option value="pending">Needs review</option>
+                  <option value="review">In review</option>
+                  <option value="approved">Approved</option>
+                  <option value="processing">Publishing</option>
+                  <option value="published">Live</option>
+                  <option value="archived">Archived</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <label class="admin-filter-label">Section
+                <select data-category-filter aria-label="Section filter">
+                  <option value="">All sections</option>
+                  <option value="landscape-design">Landscape Design</option>
+                  <option value="hardscaping">Hardscaping</option>
+                  <option value="xeriscaping">Xeriscaping</option>
+                  <option value="irrigation">Irrigation</option>
+                  <option value="turf">Sod &amp; Artificial Turf</option>
+                  <option value="landscape-maintenance">Landscape Maintenance</option>
+                </select>
+              </label>
+              <button class="secondary" type="button" data-refresh>Refresh</button>
+              <button class="primary admin-bulk-mode-toggle" type="button" data-mass-editor-open>Mass edit</button>
+            </div>
+          </div>
+          <div class="status-box" data-admin-status role="status" aria-live="polite">Loading…</div>
+          <div class="admin-grid" data-admin-list></div>
+        </section>
+
+        <details class="admin-advanced" data-admin-advanced hidden>
+          <summary>Advanced maintenance</summary>
+          <div class="admin-toolbar admin-advanced-tools">
+            <button class="secondary" type="button" data-sync>Sync incoming folders</button>
+            <button class="secondary" type="button" data-seed-galleries>Refresh gallery groups</button>
+            <button class="secondary" type="button" data-clean-orphans>Clean stale rejected records</button>
+          </div>
+          <div class="status-box" data-maintenance-status role="status" aria-live="polite">These tools are normally not needed during everyday use.</div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <section class="mass-editor" data-mass-editor hidden role="dialog" aria-modal="true" aria-labelledby="mass-editor-title">
+    <div class="mass-editor-dialog" data-mass-editor-dialog>
+    <header class="mass-editor-header">
+      <div><h2 id="mass-editor-title">Mass edit</h2><p>Select photos, set the shared fields, and apply.</p></div>
+      <button class="secondary" type="button" data-mass-editor-close>Close</button>
+    </header>
+    <div class="mass-editor-simple">
+      <div class="mass-picker">
+        <div class="mass-picker-head">
+          <div class="mass-step-title"><span>1</span><div><strong>Select photos</strong><small>Tap any photo to include it</small></div></div>
+          <div class="mass-picker-tools"><label><input type="checkbox" data-mass-select-all> Select all</label><button type="button" data-mass-clear>Clear</button><strong data-mass-count>0 selected</strong></div>
+        </div>
+        <div class="mass-picker-grid" data-mass-editor-items></div>
+      </div>
+      <div class="mass-shared-fields">
+        <div class="mass-step-title"><span>2</span><div><h3>Choose changes</h3><small>These changes apply to every selected photo</small></div></div>
+        <p class="mass-help">Leave anything set to “No change” or blank to keep its current value.</p>
+        <label>Website section<select data-mass-category><option value="">No change</option><option value="__clear__">Unsorted</option><option value="landscape-design">Landscape Design</option><option value="hardscaping">Hardscaping</option><option value="xeriscaping">Xeriscaping</option><option value="irrigation">Irrigation</option><option value="turf">Sod &amp; Artificial Turf</option><option value="landscape-maintenance">Landscape Maintenance</option></select></label>
+        <label>Gallery / event<input type="text" data-mass-gallery placeholder="No change"></label>
+        <label>Caption<input type="text" data-mass-caption placeholder="No change"></label>
+        <label>Image description<textarea rows="3" data-mass-alt placeholder="No change"></textarea></label>
+        <label>Featured<select data-mass-featured><option value="">No change</option><option value="true">Yes</option><option value="false">No</option></select></label>
+        <label>Status action<select data-mass-action><option value="">No status change</option></select></label>
+      </div>
+    </div>
+    <footer class="mass-editor-footer"><div class="mass-footer-status"><span class="mass-step-number">3</span><span data-mass-editor-status role="status" aria-live="polite">Select photos to edit.</span></div><button class="secondary" type="button" data-mass-editor-cancel>Cancel</button><button class="primary" type="button" data-mass-editor-save>Apply to selected</button></footer>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <img class="footer-logo" src="../images/logo.jpg" alt="Cloud Burst Landscape LLC" decoding="async">
+        <div class="footer-info"><strong>Cloud Burst Landscape LLC</strong></div>
+        <div class="footer-links"><a href="../services.html">Services</a><a href="../portfolio.html">Portfolio</a><a href="../contact.html">Contact</a></div>
+      </div>
+      <div class="fine">© 2026 Cloud Burst Landscape LLC. Private website administration.</div>
+    </div>
+  </footer>
+</div>
+
+<div class="admin-preview-modal" data-admin-preview hidden role="dialog" aria-modal="true" aria-labelledby="admin-preview-title">
+  <div class="admin-preview-panel">
+    <div class="admin-preview-head"><h2 id="admin-preview-title" data-admin-preview-title>Media preview</h2><button class="admin-preview-close" type="button" data-admin-preview-close aria-label="Close preview">×</button></div>
+    <img class="admin-preview-image" data-admin-preview-image alt="" decoding="async" loading="lazy">
+  </div>
+</div>
+
+
+<script src="../assets/js/config.js?v=dev"></script>
+<script src="../assets/js/admin-auth.js?v=dev"></script>
+<script src="../assets/js/admin.js?v=dev"></script>
+<script src="../assets/js/admin-upload.js?v=dev"></script>
+</body>
+</html>
