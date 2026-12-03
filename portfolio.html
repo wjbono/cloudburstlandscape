@@ -85,7 +85,7 @@
     </div>
   </footer>
   <script>
-const galleryImages = [
+const legacyGalleryImages = [
   {
     file: "20170725_153349.jpg",
     alt: "Curved paver patio installation",
@@ -265,30 +265,39 @@ const galleryImages = [
 
 const track = document.getElementById("carouselTrack");
 
-galleryImages.forEach(image => {
+let images = [];
+let current = 0;
+function renderGallery(galleryImages) {
+  track.replaceChildren();
+  current = 0;
+  galleryImages.forEach(image => {
   const img = document.createElement("img");
 
-  img.src = `images/gallery/${image.file}`;
+  img.src = image.url || `images/gallery/${image.file}`;
+  img.dataset.large = image.large || img.src;
+  img.loading = track.children.length ? "lazy" : "eager";
   img.alt = image.alt;
   img.dataset.description = image.description;
 
   track.appendChild(img);
 });
 
-const images = [...document.querySelectorAll('.carousel-track img')];
+images = [...track.querySelectorAll('img')];
+images.forEach((img, index) => img.addEventListener('click', () => { current = index; openLightbox(); }));
+updateCarousel();
+}
 const caption = document.querySelector('[data-caption]');
 const lightbox = document.querySelector('[data-lightbox]');
 const lightboxImg = document.querySelector('[data-lightbox-img]');
 const lightboxCaption = document.querySelector('[data-lightbox-caption]');
 
-let current = 0;
-
 function updateCarousel() {
   track.style.transform = `translateX(-${current * 100}%)`;
-  caption.textContent = images[current].dataset.description || '';
+  caption.textContent = images[current]?.dataset.description || 'No published project photographs yet.';
 }
 
 function move(direction) {
+  if (!images.length) return;
   current = (current + direction + images.length) % images.length;
   updateCarousel();
 }
@@ -296,16 +305,12 @@ function move(direction) {
 document.querySelector('[data-prev]').addEventListener('click', () => move(-1));
 document.querySelector('[data-next]').addEventListener('click', () => move(1));
 
-images.forEach((img, index) => {
-  img.addEventListener('click', () => {
-    current = index;
-    openLightbox();
-  });
-});
 
 function openLightbox() {
+  if (!images.length) return;
   lightbox.classList.add('open');
-  lightboxImg.src = images[current].src;
+  lightboxImg.src = images[current].dataset.large;
+  lightboxImg.alt = images[current].alt;
   lightboxCaption.textContent = images[current].dataset.description || '';
 }
 
@@ -325,7 +330,19 @@ document.querySelector('[data-lightbox-next]').addEventListener('click', () => {
   openLightbox();
 });
 
-updateCarousel();
+renderGallery(legacyGalleryImages);
+// Enable only after migration verification and production approval.
+const MEDIA_API_ENABLED = false;
+if (MEDIA_API_ENABLED) {
+  fetch("https://api.cloudburst-landscape.com/api/media?limit=100", {cache:"no-store"})
+    .then(response => { if (!response.ok) throw new Error("Media feed unavailable"); return response.json(); })
+    .then(data => {
+      if (!Array.isArray(data.items)) throw new Error("Invalid media feed");
+      const safeUrl = value => { const u = new URL(value); if (u.origin !== "https://api.cloudburst-landscape.com" || !u.pathname.startsWith("/media/")) throw new Error("Invalid media URL"); return u.href; };
+      renderGallery(data.items.map(item => ({url:safeUrl(item.web_url),large:safeUrl(item.large_url),alt:item.alt_text || "",description:item.caption || ""})));
+    })
+    .catch(() => { renderGallery([]); caption.textContent = "Project gallery temporarily unavailable."; });
+}
 </script>
   <script>
   document.querySelector('.mobile-menu-toggle')?.addEventListener('click', function(){
